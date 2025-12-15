@@ -4,20 +4,29 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Enums\UserStatus;
+use App\Services\Contracts\UserServiceInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
-class UserService
+class UserService implements UserServiceInterface
 {
+    protected UserRepositoryInterface $userRepository;
+
+    public function __construct(UserRepositoryInterface $userRepository)
+    {
+        $this->userRepository = $userRepository;
+    }
+
     public function getAllUsers(int $perPage = 15): LengthAwarePaginator
     {
-        return User::with('role')->latest()->paginate($perPage);
+        return $this->userRepository->paginate($perPage);
     }
 
     public function getUserById(int $id): ?User
     {
-        return User::with('role')->find($id);
+        return $this->userRepository->find($id);
     }
 
     public function createUser(array $data): User
@@ -25,7 +34,7 @@ class UserService
         $data['password'] = Hash::make($data['password']);
         $data['status'] = $data['status'] ?? UserStatus::ACTIVE->value;
         
-        return User::create($data);
+        return $this->userRepository->create($data);
     }
 
     public function updateUser(User $user, array $data): bool
@@ -36,33 +45,30 @@ class UserService
             unset($data['password']);
         }
 
-        return $user->update($data);
+        return $this->userRepository->update($user->id, $data);
     }
 
     public function deleteUser(User $user): bool
     {
-        return $user->delete();
+        return $this->userRepository->delete($user->id);
     }
 
     public function toggleUserStatus(User $user): bool
     {
-        $user->status = $user->status === UserStatus::ACTIVE->value 
+        $newStatus = $user->status === UserStatus::ACTIVE->value 
             ? UserStatus::INACTIVE->value 
             : UserStatus::ACTIVE->value;
         
-        return $user->save();
+        return $this->userRepository->update($user->id, ['status' => $newStatus]);
     }
 
     public function getActiveUsers(): Collection
     {
-        return User::where('status', UserStatus::ACTIVE->value)->get();
+        return $this->userRepository->getActiveUsers();
     }
 
     public function searchUsers(string $query): Collection
     {
-        return User::where('name', 'like', "%{$query}%")
-            ->orWhere('email', 'like', "%{$query}%")
-            ->with('role')
-            ->get();
+        return $this->userRepository->search($query);
     }
 }

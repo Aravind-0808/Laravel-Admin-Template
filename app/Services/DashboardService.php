@@ -4,20 +4,32 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Models\Role;
+use App\Services\Contracts\DashboardServiceInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Contracts\RoleRepositoryInterface;
 use Illuminate\Support\Facades\Cache;
 
-class DashboardService
+class DashboardService implements DashboardServiceInterface
 {
+    protected UserRepositoryInterface $userRepository;
+    protected RoleRepositoryInterface $roleRepository;
+
+    public function __construct(UserRepositoryInterface $userRepository, RoleRepositoryInterface $roleRepository)
+    {
+        $this->userRepository = $userRepository;
+        $this->roleRepository = $roleRepository;
+    }
+
     private const CACHE_TTL = 300; // 5 minutes
 
     public function getDashboardStats(): array
     {
         return Cache::remember('dashboard_stats', self::CACHE_TTL, function () {
             return [
-                'totalUsers' => User::count(),
-                'totalRoles' => Role::count(),
-                'activeUsers' => User::where('status', 1)->count(),
-                'inactiveUsers' => User::where('status', 0)->count(),
+                'totalUsers' => $this->userRepository->all()->count(),
+                'totalRoles' => $this->roleRepository->all()->count(),
+                'activeUsers' => $this->userRepository->getActiveUsers()->count(),
+                'inactiveUsers' => $this->userRepository->getInactiveUsers()->count(),
             ];
         });
     }
@@ -25,10 +37,10 @@ class DashboardService
     public function getUsersByRole(): array
     {
         return Cache::remember('users_by_role', self::CACHE_TTL, function () {
-            return Role::withCount('users')->get()->map(function ($role) {
+            return $this->roleRepository->all()->map(function ($role) {
                 return [
                     'role' => $role->name,
-                    'count' => $role->users_count,
+                    'count' => $role->users_count ?? $role->users()->count(),
                 ];
             })->toArray();
         });

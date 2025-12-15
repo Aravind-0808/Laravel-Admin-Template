@@ -22,13 +22,13 @@ class UserController extends Controller
     public function index()
     {
         $users = $this->userService->getAllUsers(10);
-        return view('admin.tables.user', compact('users'));
+        return view('admin.users.index', compact('users'));
     }
 
     public function create()
     {
         $roles = Role::all();
-        return view('admin.tables.user-form', compact('roles'));
+        return view('admin.users.create', compact('roles'));
     }
 
     public function store(StoreUserRequest $request)
@@ -49,13 +49,13 @@ class UserController extends Controller
 
     public function show(User $user)
     {
-        return view('admin.tables.user-show', compact('user'));
+        return view('admin.users.show', compact('user'));
     }
 
     public function edit(User $user)
     {
         $roles = Role::all();
-        return view('admin.tables.user-form', compact('user', 'roles'));
+        return view('admin.users.edit', compact('user', 'roles'));
     }
 
     public function update(UpdateUserRequest $request, User $user)

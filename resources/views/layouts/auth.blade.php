@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'EShop – Account')</title>
+    <title>@yield('title', 'Laravel Admin Template')</title>
 
     <link rel="icon" href="{{ asset('store/img/favicon.ico') }}">
     <!-- Font Awesome (icons used in forms) -->

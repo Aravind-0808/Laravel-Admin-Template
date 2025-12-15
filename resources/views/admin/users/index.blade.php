@@ -1,18 +1,17 @@
 @extends('admin.layouts.app')
 
 @php
-    $title = 'Users Table';
+    $title = 'Users Management';
     $header = 'Users Management';
     $tableTitle = 'Users List';
     $addButton = 'Add New User';
 
-    $columns = ['ID', 'Name', 'Email','Password', 'Role', 'Status', 'Created At'];
+    $columns = ['ID', 'Name', 'Email', 'Role', 'Status', 'Created At'];
 
     $fields = [
         'id' => 'text',
         'name' => 'text',
         'email' => 'email',
-        'password' => 'password',
         'role_id' => 'select',
         'status' => 'select',
         'created_at' => 'date',
@@ -30,7 +29,7 @@
 
     $routes = [
         'index' => 'admin.users.index',
-        'create' => 'admin.users.store',
+        'create' => 'admin.users.create',
         'edit' => 'admin.users.update',
         'view' => 'admin.users.show',
         'delete' => 'admin.users.destroy',

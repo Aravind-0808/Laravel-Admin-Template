@@ -1,7 +1,7 @@
 # Laravel Admin Template
 
 <p align="center">
-<img src="https://img.shields.io/badge/Laravel-11.x-red.svg" alt="Laravel Version">
+<img src="https://img.shields.io/badge/Laravel-12.x-red.svg" alt="Laravel Version">
 <img src="https://img.shields.io/badge/PHP-8.2+-blue.svg" alt="PHP Version">
 <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
 <img src="https://img.shields.io/badge/AdminLTE-3.x-blue.svg" alt="AdminLTE Version">
@@ -9,9 +9,264 @@
 
 ## 📖 About This Project
 
-**Laravel Admin Template** is a professional, production-ready admin dashboard template built with Laravel 11 and AdminLTE 3. This template provides a solid foundation for building modern web applications with a beautiful, responsive admin interface and enterprise-level architecture.
+**Laravel Admin Template** is a professional, production-ready admin dashboard template built with Laravel 12 and AdminLTE 3. This template provides a solid foundation for building modern web applications with a beautiful, responsive admin interface and enterprise-level architecture.
 
-Perfect for developers who want to kickstart their Laravel projects with a complete admin panel, RESTful API, and best-practice architecture out of the box.
+Perfect for developers who want to kickstart their Laravel projects with a complete admin panel and best-practice architecture out of the box.
+
+## 🚀 Quick Start
+
+### Prerequisites
+- PHP 8.2 or higher
+- Composer
+- Node.js & NPM
+- MySQL/PostgreSQL
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/laravel-admin-template.git
+   cd laravel-admin-template
+   ```
+
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
+
+3. **Install Node.js dependencies**
+   ```bash
+   npm install
+   ```
+
+4. **Environment Setup**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+5. **Database Configuration**
+   - Update `.env` with your database credentials
+   - Run migrations and seeders:
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+
+6. **Build Assets**
+   ```bash
+   npm run build
+   # or for development
+   npm run dev
+   ```
+
+7. **Start the Application**
+   ```bash
+   php artisan serve
+   ```
+
+8. **Access the Application**
+   - Visit `http://localhost:8000`
+   - Default admin credentials: admin@example.com / password
+
+### Testing
+```bash
+# Run all tests
+php artisan test
+
+# Run specific test suite
+php artisan test --testsuite=Feature
+```
+
+## ✨ Features
+
+### 🎛️ **Admin Dashboard**
+- **Modern UI** - Built with AdminLTE 3 for professional appearance
+- **Real-time Stats** - Live dashboard with user and role metrics
+- **Interactive Charts** - User registrations over time and users by role
+- **Cached Data** - Fast performance with intelligent caching
+
+### 👥 **User Management**
+- Complete CRUD operations with repository pattern
+- Role-based access control (RBAC)
+- User status management (Active/Inactive) using enums
+- Advanced search functionality
+- Pagination support
+- Email validation and secure password hashing
+
+### 🎭 **Role Management**
+- Dynamic role creation and management
+- Role assignment to users
+- Protected role deletion (prevents deleting roles with users)
+- Repository-based data access
+
+### 🏛️ **Architecture Features**
+- **Service Layer** - Clean business logic separation with interfaces
+- **Repository Pattern** - Database abstraction with contracts
+- **Form Request Validation** - Automated input validation
+- **Custom Exceptions** - Proper error handling
+- **Type-Safe Enums** - PHP 8.1+ enumerations for status/types
+- **Reusable Traits** - DRY principle implementation
+- **Dependency Injection** - Loose coupling with IoC container
+- **Flexible Form Fields** - Support for text, select, radio, file, enum, and more
+
+### 🎨 **Frontend**
+- **Responsive Design** - Mobile-first Bootstrap 5
+- **Tailwind CSS** - Utility-first styling
+- **Vite** - Lightning-fast asset bundling
+- **FontAwesome Icons** - Professional iconography
+- **AdminLTE Components** - Pre-built UI components
+- **Dynamic Form Rendering** - Blade partials for various field types
+
+### 🔐 **Security**
+- Laravel Breeze authentication scaffolding
+- Password hashing with bcrypt
+- CSRF protection on all forms
+- XSS protection
+- SQL injection prevention via Eloquent
+- Role-based middleware for admin access
+- Form validation at multiple layers
+- Secure file uploads (when implemented)
+
+### 🧪 **Testing**
+- **Pest PHP** - Modern testing framework
+- Feature and unit test structure
+- Test database configuration
+- Factory pattern for test data
+- Ready for comprehensive test coverage
+
+## 📊 Dashboard Features
+
+The admin dashboard includes:
+- **Real-time Statistics** - Key metrics for users, roles, and activity
+- **Visual Analytics** - Interactive charts for user insights
+- **Responsive Layout** - Optimized for all screen sizes
+- **Cached Performance** - Fast loading with data caching
+
+## 🏗️ Project Architecture
+
+This project follows **enterprise-level Laravel architecture** with clear separation of concerns, making it scalable, maintainable, and testable.
+
+### Data Flow
+```
+Controller → Service (Interface) → Repository (Interface) → Model → Database
+```
+
+### Complete Directory Structure
+
+```
+app/
+├── Enums/                          # Type-safe enumerations
+│   ├── RoleType.php
+│   └── UserStatus.php
+├── Exceptions/                     # Custom exceptions
+├── Http/
+│   ├── Controllers/                # HTTP controllers
+│   ├── Middleware/                 # Custom middleware
+│   └── Requests/                   # Form request validation
+├── Models/                         # Eloquent models
+├── Providers/                      # Service providers
+├── Repositories/                   # Repository pattern
+│   ├── Contracts/                  # Repository interfaces
+│   └── UserRepository.php
+├── Services/                       # Business logic layer
+│   ├── Contracts/                  # Service interfaces
+│   └── UserService.php
+└── Traits/                         # Reusable traits
+
+database/
+├── factories/                      # Model factories
+├── migrations/                     # Database migrations
+└── seeders/                        # Database seeders
+
+resources/
+├── css/                            # Stylesheets
+├── js/                             # JavaScript files
+└── views/                          # Blade templates
+    └── admin/                      # Admin panel views
+        └── layouts/                # Layout templates
+            └── partials/           # Reusable form components
+
+routes/
+├── web.php                         # Web routes
+└── auth.php                        # Authentication routes
+
+tests/
+├── Feature/                        # Feature tests
+└── Unit/                           # Unit tests
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+Key environment variables to configure:
+
+```env
+APP_NAME=Laravel Admin Template
+APP_ENV=local
+APP_KEY=base64:key
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel_admin
+DB_USERNAME=root
+DB_PASSWORD=
+
+CACHE_DRIVER=file
+QUEUE_CONNECTION=sync
+SESSION_DRIVER=file
+```
+
+### Admin Access
+- Routes are protected by `auth` and `admin` middleware
+- Admin role is identified by `role_id = 1`
+- Customize admin checks in `App\Http\Middleware\AdminMiddleware`
+
+## 📚 API Reference
+
+### User Management Endpoints
+- `GET /admin/users` - List users
+- `POST /admin/users` - Create user
+- `GET /admin/users/{id}` - Show user
+- `PUT /admin/users/{id}` - Update user
+- `DELETE /admin/users/{id}` - Delete user
+
+### Role Management Endpoints
+- `GET /admin/roles` - List roles
+- `POST /admin/roles` - Create role
+- `GET /admin/roles/{id}` - Show role
+- `PUT /admin/roles/{id}` - Update role
+- `DELETE /admin/roles/{id}` - Delete role
+
+### Dashboard Endpoints
+- `GET /admin/dashboard` - Main dashboard
+- `GET /admin/dashboard/data` - Dashboard data (JSON)
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- [Laravel](https://laravel.com/) - The PHP framework
+- [AdminLTE](https://adminlte.io/) - Admin dashboard template
+- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- [Chart.js](https://www.chartjs.org/) - Simple yet flexible charting library
+
+---
+
+**Built with ❤️ using Laravel 12**
 
 ## ✨ Features
 
@@ -42,14 +297,6 @@ Perfect for developers who want to kickstart their Laravel projects with a compl
 - Role assignment to users
 - Protected role deletion (prevents deleting roles with users)
 - Role hierarchy support
-
-### 🔌 **RESTful API**
-- **Full API Coverage** - All features available via API
-- **Versioned Endpoints** - `/api/v1` for future compatibility
-- **Standardized Responses** - Consistent JSON format
-- **Request/Response Tracking** - Debug-friendly responses
-- **Comprehensive Documentation** - See [API_DOCUMENTATION.md](API_DOCUMENTATION.md)
-- **Error Handling** - Detailed error messages
 
 ### 🏛️ **Architecture Features**
 - **Service Layer** - Clean business logic separation
@@ -121,11 +368,6 @@ app/
 │   │   ├── UserController.php      # User management
 │   │   └── RoleController.php      # Role management
 │   │
-│   ├── Controllers/Api/            # RESTful API Controllers
-│   │   ├── UserApiController.php   # User API endpoints
-│   │   ├── RoleApiController.php   # Role API endpoints
-│   │   └── DashboardApiController.php
-│   │
 │   ├── Middleware/                 # Custom middleware
 │   │   └── AdminMiddleware.php     # Admin authorization
 │   │
@@ -151,7 +393,6 @@ app/
 │   └── RoleService.php             # Role management logic
 │
 ├── Traits/                         # Reusable traits
-│   ├── ApiResponse.php             # Standardized API responses
 │   ├── HasStatus.php               # Status management methods
 │   └── Searchable.php              # Search functionality
 │
@@ -193,7 +434,6 @@ resources/
 
 routes/
 ├── web.php                         # Web application routes
-├── api.php                         # RESTful API routes (v1)
 ├── auth.php                        # Authentication routes
 └── console.php                     # Artisan commands
 
@@ -209,7 +449,6 @@ tests/
 
 #### 1️⃣ **Presentation Layer** (Controllers & Views)
 - **Web Controllers** - Handle HTTP requests, return views
-- **API Controllers** - Return JSON responses for API consumers
 - **Views (Blade)** - User interface templates
 - **Middleware** - Request/response filtering
 
@@ -264,12 +503,6 @@ tests/
    - Models represent domain entities
    - Validation separated from logic
 
-4. **API-First Design**
-   - RESTful API with versioning (`/api/v1`)
-   - Consistent JSON response format
-   - Request/Response tracking
-   - Comprehensive error handling
-
 5. **Type Safety**
    - PHP 8.1+ features
    - Type-hinted methods
@@ -283,7 +516,7 @@ HTTP Request
     ↓
 Middleware (Auth, Admin)
     ↓
-Route (web.php / api.php)
+Route (web.php)
     ↓
 Controller (thin layer)
     ↓
@@ -306,10 +539,10 @@ Response (View/JSON)
 
 ```php
 // 1. Route
-POST /api/v1/users
+POST /admin/users
 
 // 2. Controller receives request
-UserApiController@store(StoreUserRequest $request)
+UserController@store(StoreUserRequest $request)
 
 // 3. Validation happens automatically
 StoreUserRequest validates input
@@ -327,7 +560,7 @@ $userRepository->create($data)
 User::create($data)
 
 // 7. Response sent back
-ApiResponse trait formats JSON with request/response data
+Redirect with success message
 ```
 
 ### 🎨 Code Organization Benefits
@@ -345,10 +578,10 @@ ApiResponse trait formats JSON with request/response data
 ✅ **Scalability**
 - Add features without touching existing code
 - Services can be cached
-- API and Web share same logic
+- Clean separation of concerns
 
 ✅ **Reusability**
-- Services used by both Web and API controllers
+- Services handle business logic
 - Repositories abstract database operations
 - Traits provide shared functionality
 
@@ -533,27 +766,6 @@ enum RoleType: string
 - File: [tailwind.config.js](tailwind.config.js)
 - Customize colors, fonts, breakpoints
 
-### API Customization
-
-**Add New API Endpoint**
-```php
-// routes/api.php
-Route::get('/v1/custom-endpoint', [YourController::class, 'method']);
-
-// Use ApiResponse trait in controller
-use App\Traits\ApiResponse;
-
-class YourController extends Controller
-{
-    use ApiResponse;
-    
-    public function method()
-    {
-        return $this->success($data, 'Message');
-    }
-}
-```
-
 ## 📦 Included Packages
 
 ### Backend
@@ -623,13 +835,6 @@ php artisan test --coverage
 - ✅ **Query Optimization** - N+1 query prevention
 - ✅ **Response Compression** - Faster page loads
 
-### API Design
-- ✅ **RESTful Endpoints** - Standard HTTP methods
-- ✅ **API Versioning** - Future-proof design
-- ✅ **Consistent Responses** - Standardized JSON format
-- ✅ **Error Handling** - Detailed error messages
-- ✅ **Request Tracking** - Debug-friendly responses
-
 ### Testing
 - ✅ **Test Structure** - Feature and unit tests
 - ✅ **Factory Pattern** - Reusable test data
@@ -640,7 +845,7 @@ php artisan test --coverage
 - ✅ **Environment Config** - .env for settings
 - ✅ **Git Workflow** - Version control ready
 - ✅ **Code Organization** - Logical file structure
-- ✅ **Documentation** - README and API docs
+- ✅ **Documentation** - Comprehensive README
 
 ## 🤝 Contributing
 
